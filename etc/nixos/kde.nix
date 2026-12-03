@@ -1,4 +1,4 @@
-{ config, pkgs, lib, ... }:
+{ config, pkgs, lib, inputs, ... }:
 
 # Declarative KDE Plasma settings via Home Manager + plasma-manager.
 #
@@ -18,19 +18,10 @@
 #
 # Docs: https://github.com/nix-community/plasma-manager
 
-let
-  homeManager = builtins.fetchTarball {
-    url = "https://github.com/nix-community/home-manager/archive/master.tar.gz";
-  };
-  plasmaManager = builtins.fetchTarball {
-    url = "https://github.com/nix-community/plasma-manager/archive/trunk.tar.gz";
-  };
-in
-{
-  imports = [
-    "${homeManager}/nixos"
-  ];
+# home-manager and plasma-manager are flake inputs (see flake.nix); the
+# home-manager module-wide settings (useGlobalPkgs etc.) live in home.nix.
 
+{
   # KWin doesn't export the cursor theme/size chosen in System Settings
   # (kcminputrc) as XCURSOR_THEME/XCURSOR_SIZE for the session. Apps that
   # resolve the cursor via the "static" libXcursor path instead of the
@@ -42,14 +33,8 @@ in
     XCURSOR_SIZE = "24";
   };
 
-  home-manager.useGlobalPkgs = true;
-  home-manager.useUserPackages = true;
-  # Avoids activation failures if a plain dotfile already exists where
-  # home-manager wants to place a symlink.
-  home-manager.backupFileExtension = "hm-backup";
-
   home-manager.users.leans = { ... }: {
-    imports = [ "${plasmaManager}/modules" ];
+    imports = [ "${inputs.plasma-manager}/modules" ];
 
     # Keep in sync with system.stateVersion in configuration.nix.
     home.stateVersion = config.system.stateVersion;

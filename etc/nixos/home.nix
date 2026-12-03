@@ -1,11 +1,13 @@
 { ... }:
 
 {
-  imports = [ <home-manager/nixos> ];
+  # The home-manager NixOS module itself comes from flake.nix.
 
   home-manager.useGlobalPkgs = true;
   home-manager.useUserPackages = true;
-  home-manager.backupFileExtension = "backup";
+  # Avoids activation failures if a plain dotfile already exists where
+  # home-manager wants to place a symlink.
+  home-manager.backupFileExtension = "hm-backup";
 
   home-manager.users.leans = { ... }: {
     home.stateVersion = "26.05";

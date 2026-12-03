@@ -329,5 +329,5 @@ if [[ "$CMD" != "list" ]]; then
         git -C "$SCRIPT_DIR" --no-pager diff -- etc/nixos/packages.nix
     fi
     echo "Repo updated. To apply it to the running system:"
-    echo "  sudo $SCRIPT_DIR/manual_update.sh && sudo nixos-rebuild switch"
+    echo "  sudo $SCRIPT_DIR/manual_update.sh && sudo nixos-rebuild switch   # uses /etc/nixos/flake.nix"
 fi

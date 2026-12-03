@@ -107,3 +107,13 @@ done
 
 echo
 echo "Done! Configuration updated at $DEST_DIR"
+echo
+echo "To apply it (the system is built from $DEST_DIR/flake.nix):"
+echo "  sudo nixos-rebuild switch"
+echo "First time on flakes (flakes not yet enabled on this machine):"
+echo "  sudo nixos-rebuild switch --flake $DEST_DIR#leansgen --option experimental-features 'nix-command flakes'"
+if [[ ! -f "$SOURCE_DIR/flake.lock" ]]; then
+    echo
+    echo "Note: the repo has no flake.lock yet. The rebuild creates $DEST_DIR/flake.lock;"
+    echo "copy it into etc/nixos/ in the repo and commit it to pin these versions."
+fi

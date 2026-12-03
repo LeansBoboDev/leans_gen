@@ -345,31 +345,6 @@ echo "==> Writing $MOUNT_POINTS_FILE"
 add_import "$CONFIG_FILE" "./mount-points.nix"
 
 # ---------------------------------------------------------------------------
-# Home Manager channel
-# ---------------------------------------------------------------------------
-# home.nix imports <home-manager/nixos>, which requires root to have a
-# "home-manager" channel added. nixos-install copies root's channels into
-# the new system, so this must be added before installing.
-
-echo
-echo "==> Setting up the home-manager channel"
-
-if nix-channel --list | grep -q '^home-manager '; then
-    echo "home-manager channel already present, skipping."
-else
-    NIXOS_CHANNEL_URL="$(nix-channel --list | awk '$1=="nixos"{print $2}')"
-    if [[ "$NIXOS_CHANNEL_URL" == *unstable* ]]; then
-        HM_BRANCH="master"
-    else
-        HM_VERSION="$(echo "$NIXOS_CHANNEL_URL" | grep -oE '[0-9]{2}\.[0-9]{2}')"
-        HM_BRANCH="release-${HM_VERSION:-26.05}"
-    fi
-    echo "Adding home-manager channel (branch: $HM_BRANCH)"
-    nix-channel --add "https://github.com/nix-community/home-manager/archive/${HM_BRANCH}.tar.gz" home-manager
-    nix-channel --update
-fi
-
-# ---------------------------------------------------------------------------
 # Install
 # ---------------------------------------------------------------------------
 
@@ -378,11 +353,15 @@ echo "==> Ready to install NixOS using this configuration."
 read -rp "Run nixos-install now? [Y/n]: " DO_INSTALL
 
 if [[ "$DO_INSTALL" =~ ^[Nn] ]]; then
-    echo "Skipping install. Run 'nixos-install' manually when ready."
+    echo "Skipping install. Run this manually when ready:"
+    echo "  nixos-install --flake $DEST_DIR#leansgen --option experimental-features 'nix-command flakes'"
     exit 0
 fi
 
-if nixos-install; then
+# The system is defined by flake.nix (nixosConfigurations.leansgen), which
+# pins nixpkgs, home-manager and plasma-manager in flake.lock -- no channels
+# needed. The installer ISO doesn't enable flakes by default, hence --option.
+if nixos-install --flake "$DEST_DIR#leansgen" --option experimental-features 'nix-command flakes'; then
     echo
     echo "==> Install succeeded."
     # kde.nix stays wired into configuration.nix's imports permanently (it

@@ -17,12 +17,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.home-manager.follows = "home-manager";
     };
-
-    # Fortnite / Easy Anti-Cheat Linux v2: CachyOS's signed EAC kernel and
-    # bootloader, used by fortnite-eac.nix. `release` = what upstream's CI
-    # has already built into its binary cache. Do NOT make its nixpkgs
-    # follow ours: upstream says patches and kernel versions can mismatch.
-    nix-cachyos-kernel.url = "github:xddxdd/nix-cachyos-kernel/release";
   };
 
   outputs = { nixpkgs, home-manager, ... }@inputs: {
@@ -35,8 +29,6 @@
       modules = [
         ./configuration.nix
         home-manager.nixosModules.home-manager
-        # Extra "eac" boot entry for Fortnite. Remove this line to drop it.
-        ./fortnite-eac.nix
 
         {
           nix.settings.experimental-features = [ "nix-command" "flakes" ];

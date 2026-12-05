@@ -10,6 +10,7 @@ imports =
       ./kde.nix
       ./firejail-packages.nix
       ./mount-points.nix
+      ./swap.nix
       ./tailscale.nix
       ./ssh.nix
       ./home.nix

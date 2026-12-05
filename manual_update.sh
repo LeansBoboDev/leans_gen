@@ -88,6 +88,13 @@ case "$GPU_LABEL" in
         ;;
 esac
 
+# configuration.nix is skipped above (machine-specific), so a newly added
+# module would be copied but never imported. swap.nix is unconditional, so
+# inject its import the same way the GPU files get theirs.
+if [[ -f "$CONFIG_FILE" ]]; then
+    add_import "$CONFIG_FILE" "./swap.nix"
+fi
+
 echo "==> Copying NixOS configuration files to $DEST_DIR..."
 for f in "$SOURCE_DIR"/*; do
     name="$(basename "$f")"

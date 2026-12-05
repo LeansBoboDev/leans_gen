@@ -2,10 +2,6 @@
 <Menu>
  <Menu>
   <Name>Development</Name>
-  <Layout>
-   <Merge type="files"/>
-   <Filename>code.desktop</Filename>
-  </Layout>
   <Menu>
    <Name>Web Development</Name>
    <Deleted/>
@@ -16,7 +12,13 @@
   </Menu>
   <Exclude>
    <Filename>org.kde.kate.desktop</Filename>
+   <Filename>org.kde.akonadiconsole.desktop</Filename>
   </Exclude>
+  <Layout>
+   <Merge type="files"/>
+   <Filename>org.godotengine.Godot4.7.desktop</Filename>
+   <Filename>code.desktop</Filename>
+  </Layout>
  </Menu>
  <Menu>
   <Name>.hidden</Name>
@@ -36,6 +38,11 @@
    <Filename>vim.desktop</Filename>
    <Filename>code.desktop</Filename>
    <Filename>org.kde.spectacle.desktop</Filename>
+   <Filename>org.kde.akonadiimportwizard.desktop</Filename>
+   <Filename>org.kde.elisa.desktop</Filename>
+   <Filename>org.kde.ktnef.desktop</Filename>
+   <Filename>org.kde.kmail2.desktop</Filename>
+   <Filename>org.kde.akonadiconsole.desktop</Filename>
   </Include>
  </Menu>
  <Menu>
@@ -76,15 +83,21 @@
  </Menu>
  <Menu>
   <Name>Graphics</Name>
-  <Layout>
-   <Merge type="files"/>
-   <Filename>org.kde.gwenview.desktop</Filename>
-   <Filename>org.kde.okular.desktop</Filename>
-  </Layout>
   <Menu>
    <Name>More</Name>
    <Deleted/>
   </Menu>
+  <Layout>
+   <Merge type="files"/>
+   <Filename>blender.desktop</Filename>
+   <Filename>org.flameshot.Flameshot.desktop</Filename>
+   <Filename>org.kde.gwenview.desktop</Filename>
+   <Filename>org.kde.okular.desktop</Filename>
+   <Filename>blockbench.desktop</Filename>
+  </Layout>
+  <Include>
+   <Filename>blockbench.desktop</Filename>
+  </Include>
  </Menu>
  <Menu>
   <Name>Help</Name>
@@ -92,11 +105,6 @@
  </Menu>
  <Menu>
   <Name>Internet</Name>
-  <Layout>
-   <Merge type="files"/>
-   <Filename>firefox.desktop</Filename>
-   <Filename>vesktop.desktop</Filename>
-  </Layout>
   <Menu>
    <Name>Terminal</Name>
    <Deleted/>
@@ -107,31 +115,52 @@
   </Menu>
   <Exclude>
    <Filename>steam.desktop</Filename>
+   <Filename>org.kde.ktnef.desktop</Filename>
   </Exclude>
+  <Layout>
+   <Merge type="files"/>
+   <Filename>org.kde.kmail2.desktop</Filename>
+   <Filename>com.moonlight_stream.Moonlight.desktop</Filename>
+   <Filename>dev.lizardbyte.app.Sunshine.desktop</Filename>
+   <Filename>firefox.desktop</Filename>
+   <Filename>vesktop.desktop</Filename>
+  </Layout>
  </Menu>
  <Menu>
   <Name>Multimedia</Name>
-  <Layout>
-   <Merge type="files"/>
-   <Filename>org.kde.elisa.desktop</Filename>
-   <Filename>com.obsproject.Studio.desktop</Filename>
-   <Filename>vlc.desktop</Filename>
-  </Layout>
   <Menu>
    <Name>More</Name>
    <Deleted/>
   </Menu>
+  <Layout>
+   <Merge type="files"/>
+   <Filename>org.audacityteam.Audacity.desktop</Filename>
+   <Filename>org.kde.kdenlive.desktop</Filename>
+   <Filename>com.obsproject.Studio.desktop</Filename>
+   <Filename>vlc.desktop</Filename>
+  </Layout>
+  <Exclude>
+   <Filename>org.kde.elisa.desktop</Filename>
+  </Exclude>
  </Menu>
  <Menu>
   <Name>Office</Name>
-  <Layout/>
   <Menu>
    <Name>More</Name>
    <Deleted/>
   </Menu>
   <Exclude>
    <Filename>org.kde.okular.desktop</Filename>
+   <Filename>org.kde.ktnef.desktop</Filename>
+   <Filename>org.kde.kmail2.desktop</Filename>
   </Exclude>
+  <Layout>
+   <Merge type="files"/>
+   <Filename>org.kde.kontact.desktop</Filename>
+   <Filename>org.kde.merkuro.calendar.desktop</Filename>
+   <Filename>org.kde.merkuro.contact.desktop</Filename>
+   <Filename>org.kde.merkuro.mail.desktop</Filename>
+  </Layout>
  </Menu>
  <Menu>
   <Name>System</Name>
@@ -180,6 +209,8 @@
    <Filename>vim.desktop</Filename>
    <Filename>code.desktop</Filename>
    <Filename>org.kde.spectacle.desktop</Filename>
+   <Filename>org.kde.ktnef.desktop</Filename>
+   <Filename>org.kde.akonadiimportwizard.desktop</Filename>
   </Exclude>
   <Menu>
    <Name>More</Name>
@@ -206,4 +237,11 @@
   <Menuname>Utilities</Menuname>
   <Menuname>Applications</Menuname>
  </Layout>
+ <Menu>
+  <Name>Applications</Name>
+  <Layout/>
+  <Exclude>
+   <Filename>blockbench.desktop</Filename>
+  </Exclude>
+ </Menu>
 </Menu>

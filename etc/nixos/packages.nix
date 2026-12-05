@@ -67,6 +67,7 @@
     blockbench
     gimp
     krita
+    kdePackages.kdenlive
     audacity
     flameshot
     (wrapOBS {

@@ -65,6 +65,7 @@
     vlc
     blender
     blockbench
+    godot_4_7
     gimp
     krita
     kdePackages.kdenlive

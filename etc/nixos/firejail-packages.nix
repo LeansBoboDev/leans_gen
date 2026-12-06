@@ -112,6 +112,16 @@ let
       migrate = [ ".config/ILSpy" ];
     };
 
+    # Console counterpart to the GUI above (`ilspycmd foo.dll -o out/`),
+    # same shared fake home. It keeps no dotfolder of its own -- anything
+    # it touches under ~/.dotnet is already migrated by the dotnet entry.
+    ilspycmd = {
+      package = pkgs.ilspycmd;
+      binary = "ilspycmd";
+      fakeHomeRel = ".local/share/dotnet-home";
+      migrate = [ ];
+    };
+
     # Firejail auto-loads its own bundled steam.profile by matching the
     # wrapped binary's basename unless told not to -- that profile's extra
     # seccomp/device restrictions are a common source of games (especially

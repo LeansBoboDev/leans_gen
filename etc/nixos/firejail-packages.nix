@@ -93,6 +93,25 @@ let
       ];
     };
 
+    # dotnet and ILSpy deliberately share one fake home, so the SDK's
+    # NuGet cache/tools and the assemblies ILSpy decompiles live side by
+    # side. Each lists only its own dotfolders to migrate; whichever runs
+    # first creates the shared home, and the `[ ! -e "$to" ]` check keeps
+    # the other from clobbering anything.
+    dotnet = {
+      package = pkgs.dotnet-sdk;
+      binary = "dotnet";
+      fakeHomeRel = ".local/share/dotnet-home";
+      migrate = [ ".dotnet" ".nuget" ".templateengine" ];
+    };
+
+    ilspy = {
+      package = pkgs.avalonia-ilspy;
+      binary = "ILSpy";
+      fakeHomeRel = ".local/share/dotnet-home";
+      migrate = [ ".config/ILSpy" ];
+    };
+
     # Firejail auto-loads its own bundled steam.profile by matching the
     # wrapped binary's basename unless told not to -- that profile's extra
     # seccomp/device restrictions are a common source of games (especially

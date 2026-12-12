@@ -45,6 +45,9 @@
     # Browsers
     firefox
 
+    # Downloads
+    qbittorrent
+
     # System
     vim
     wget

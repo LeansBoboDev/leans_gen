@@ -47,6 +47,7 @@
 
     # Downloads
     qbittorrent
+    yt-dlp
 
     # System
     vim

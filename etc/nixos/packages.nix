@@ -74,6 +74,7 @@
     krita
     kdePackages.kdenlive
     audacity
+    lmms
     flameshot
     (wrapOBS {
       plugins = with obs-studio-plugins; [
